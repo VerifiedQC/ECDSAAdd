@@ -36,7 +36,8 @@ could be derived from this candidate.
    The script checks the SHA-256 of the original `layer629p.rs`, appends test
    code in a temporary directory, and compiles the actual Rust tracker. It
    does not translate or replace the tracker. Unused full-stream linkage is
-   stubbed; invoking that path would panic.
+   stubbed; invoking that path would panic. The script compiles and executes
+   third-party Rust source; run it in a sandbox suitable for untrusted code.
 
 The challenge `Semantics.lean` read from the public Lean repository has Git
 blob `20046d31d63d6921fa01285f130dc6d344503d4c`, identical to the local source
@@ -66,7 +67,10 @@ corrections. Therefore arbitrary **instruction-by-instruction**, recordwise
 translation is impossible; whole-program translation or a richer semantics
 would need a new proof. This audit does not establish which actual candidate
 feedback sites are irreducible. Lean itself is not the limitation: the fixed
-challenge language and specification are.
+challenge language and specification are. The existing language still supports
+exact reversible Boolean arithmetic and measurement-based uncomputation with
+immediate Z/CZ corrections; the proved limitation concerns record-dependent
+data operations, not the ability to express efficient arithmetic in general.
 
 ## What needs a proof rather than a different language?
 
@@ -131,4 +135,5 @@ lake env lean -R audits/almond -o audits/almond/FeedbackBoundary.olean audits/al
 Add the absolute `audits/almond` directory to the `LEAN_PATH` supplied by
 `lake env`, then run `leanchecker --verbose FeedbackBoundary` for independent
 kernel replay. The audit leaf is intentionally separate from the competition
-entry and its certificates.
+entry and its certificates. It is not included in `scripts/verify.sh`; reproduce
+its elaboration and kernel replay explicitly with the commands above.
